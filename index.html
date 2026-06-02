@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Status Refined Gourmet</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Manrope',sans-serif;
+
+    background:
+    linear-gradient(
+    135deg,
+    #0a0a0a,
+    #1c0f08,
+    #0a0a0a);
+
+    color:white;
+
+    overflow-x:hidden;
+}
+
+/* BACKGROUND EFFECTS */
+
+body::before{
+
+    content:'';
+
+    position:fixed;
+
+    width:900px;
+    height:900px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,140,66,0.15),
+    transparent 70%);
+
+    top:-300px;
+    right:-300px;
+
+    filter:blur(90px);
+
+    z-index:-1;
+}
+
+body::after{
+
+    content:'';
+
+    position:fixed;
+
+    width:700px;
+    height:700px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(circle,
+    rgba(255,215,0,0.08),
+    transparent 70%);
+
+    bottom:-250px;
+    left:-250px;
+
+    filter:blur(90px);
+
+    z-index:-1;
+}
+
+/* NAVBAR */
+
+.navbar{
+
+    position:fixed;
+    top:0;
+    width:100%;
+
+    padding:24px 8%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:rgba(0,0,0,0.55);
+
+    backdrop-filter:blur(15px);
+
+    z-index:999;
+}
+
+.logo{
+
+    font-size:38px;
+
+    font-family:'Cinzel',serif;
+    font-weight:900;
+
+    background:
+    linear-gradient(
+    to right,
+    #ffd700,
+    #ff8c42,
+    #ffffff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+
+    text-decoration:none;
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    transition:0.4s;
+}
+
+.nav-links a:hover{
+    color:#ffb347;
+}
+
+/* HERO */
+
+.hero{
+
+    min-height:100vh;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+
+    gap:80px;
+
+    align-items:center;
+
+    padding:140px 8% 100px;
+}
+
+.hero-text h1{
+
+    font-size:95px;
+    line-height:0.95;
+
+    margin-bottom:30px;
+
+    font-family:'Cinzel',serif;
+
+    background:
+    linear-gradient(
+    to right,
+    #ffffff,
+    #ffd700,
+    #ff8c42);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+
+    color:#dddddd;
+
+    line-height:2;
+
+    font-size:19px;
+}
+
+.hero-buttons{
+
+    margin-top:45px;
+
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.hero-buttons a{
+
+    text-decoration:none;
+
+    padding:18px 40px;
+
+    border-radius:60px;
+
+    font-weight:700;
+
+    transition:0.4s;
+}
+
+.btn1{
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff8c42,
+    #ffd700);
+
+    color:#111;
+
+    box-shadow:
+    0 15px 40px rgba(255,140,66,0.35);
+}
+
+.btn2{
+
+    border:
+    1px solid rgba(255,255,255,0.12);
+
+    color:white;
+
+    background:
+    rgba(255,255,255,0.05);
+}
+
+.hero-buttons a:hover{
+
+    transform:
+    translateY(-8px)
+    scale(1.04);
+}
+
+.hero-image img{
+
+    width:100%;
+    height:720px;
+
+    object-fit:cover;
+
+    border-radius:40px;
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,0.6),
+    0 0 40px rgba(255,140,66,0.20);
+}
+
+/* SECTION */
+
+section{
+    padding:120px 8%;
+}
+
+.section-title{
+
+    text-align:center;
+
+    font-size:72px;
+
+    margin-bottom:90px;
+
+    font-family:'Cinzel',serif;
+
+    background:
+    linear-gradient(
+    to right,
+    #ffffff,
+    #ffd700,
+    #ff8c42);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* MENU GRID */
+
+.menu-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(360px,1fr));
+
+    gap:40px;
+}
+
+/* MENU CARD */
+
+.menu-card{
+
+    border-radius:35px;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,0.06),
+    rgba(255,255,255,0.02));
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    transition:0.5s;
+}
+
+.menu-card:hover{
+
+    transform:
+    translateY(-15px);
+
+    box-shadow:
+    0 25px 60px rgba(255,140,66,0.20);
+}
+
+.menu-card img{
+
+    width:100%;
+    height:280px;
+
+    object-fit:cover;
+}
+
+.card-content{
+
+    padding:35px;
+}
+
+.card-content h3{
+
+    font-size:34px;
+
+    margin-bottom:18px;
+
+    font-family:'Cinzel',serif;
+
+    color:#ffd700;
+}
+
+.card-content p{
+
+    color:#d7d7d7;
+
+    line-height:1.8;
+
+    margin-bottom:25px;
+}
+
+.menu-items{
+
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.item{
+
+    display:flex;
+    justify-content:space-between;
+
+    border-bottom:
+    1px dashed rgba(255,255,255,0.08);
+
+    padding-bottom:14px;
+
+    color:#f1f1f1;
+}
+
+/* EXPERIENCE */
+
+.experience{
+
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+
+    gap:60px;
+    align-items:center;
+}
+
+.experience img{
+
+    width:100%;
+
+    border-radius:35px;
+}
+
+.exp-content h2{
+
+    font-size:58px;
+
+    margin-bottom:25px;
+
+    font-family:'Cinzel',serif;
+
+    background:
+    linear-gradient(
+    to right,
+    #ffd700,
+    #ff8c42);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.exp-content p{
+
+    color:#d7d7d7;
+
+    line-height:2;
+    font-size:18px;
+}
+
+/* CONTACT */
+
+.contact{
+
+    margin-top:100px;
+
+    padding:70px;
+
+    border-radius:35px;
+
+    background:
+    rgba(255,255,255,0.04);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(20px);
+
+    text-align:center;
+}
+
+.contact h2{
+
+    font-size:58px;
+
+    margin-bottom:30px;
+
+    font-family:'Cinzel',serif;
+
+    background:
+    linear-gradient(
+    to right,
+    #ffffff,
+    #ffd700,
+    #ff8c42);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.contact p{
+
+    color:#dddddd;
+
+    line-height:2;
+
+    font-size:18px;
+
+    margin-bottom:14px;
+}
+
+/* FOOTER */
+
+footer{
+
+    padding:35px;
+
+    text-align:center;
+
+    color:#9d9d9d;
+
+    border-top:
+    1px solid rgba(255,255,255,0.05);
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    width:85px;
+    height:85px;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+    135deg,
+    #25D366,
+    #128C7E);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:42px;
+
+    text-decoration:none;
+
+    z-index:999;
+
+    box-shadow:
+    0 15px 45px rgba(37,211,102,0.45);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+    .hero,
+    .experience{
+
+        grid-template-columns:1fr;
+    }
+
+    .hero-text h1{
+        font-size:68px;
+    }
+
+    .section-title{
+        font-size:48px;
+    }
+}
+
+@media(max-width:700px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero-text h1{
+        font-size:48px;
+    }
+
+    .menu-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">
+Status Refined Gourmet
+</div>
+
+<div class="nav-links">
+
+<a href="#">Home</a>
+<a href="#menu">Menu</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-text">
+
+<h1>
+REFINED<br>
+GOURMET
+</h1>
+
+<p>
+Experience luxury dining crafted with refined flavours,
+premium ambience and gourmet excellence.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#menu" class="btn1">
+Explore Menu
+</a>
+
+<a href="tel:02224442121" class="btn2">
+Call Now
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1600&auto=format&fit=crop&q=80">
+
+</div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu">
+
+<h2 class="section-title">
+Signature Menu
+</h2>
+
+<div class="menu-grid">
+
+<!-- SOUPS -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Soups</h3>
+
+<p>
+Warm gourmet soups with rich flavours
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Sweet Corn Soup</span><span>₹220</span></div>
+<div class="item"><span>Hot & Sour Soup</span><span>₹240</span></div>
+<div class="item"><span>Manchow Soup</span><span>₹250</span></div>
+<div class="item"><span>Tom Yum Soup</span><span>₹290</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- STARTERS -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Starters</h3>
+
+<p>
+Signature gourmet starters & appetizers
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Chicken Crispy</span><span>₹390</span></div>
+<div class="item"><span>Dragon Chicken</span><span>₹420</span></div>
+<div class="item"><span>Paneer Tikka</span><span>₹360</span></div>
+<div class="item"><span>Veg Spring Roll</span><span>₹310</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MAIN COURSE -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Main Course</h3>
+
+<p>
+Indian and Asian gourmet delicacies
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Butter Chicken</span><span>₹480</span></div>
+<div class="item"><span>Kadai Paneer</span><span>₹390</span></div>
+<div class="item"><span>Chicken Tikka Masala</span><span>₹510</span></div>
+<div class="item"><span>Veg Kolhapuri</span><span>₹350</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SEA FOOD -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Sea Food</h3>
+
+<p>
+Premium seafood delicacies crafted with authentic coastal flavours
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Prawn Curry</span><span>₹650</span></div>
+<div class="item"><span>Fish Fry</span><span>₹580</span></div>
+<div class="item"><span>Crab Masala</span><span>₹720</span></div>
+<div class="item"><span>Pomfret Tandoor</span><span>₹790</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- BIRYANI -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Biryani & Rice</h3>
+
+<p>
+Authentic dum biryani & rice delicacies
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Chicken Biryani</span><span>₹420</span></div>
+<div class="item"><span>Mutton Biryani</span><span>₹520</span></div>
+<div class="item"><span>Veg Biryani</span><span>₹340</span></div>
+<div class="item"><span>Jeera Rice</span><span>₹220</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DESSERT -->
+
+<div class="menu-card">
+
+<img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1200&auto=format&fit=crop&q=80">
+
+<div class="card-content">
+
+<h3>Desserts</h3>
+
+<p>
+Luxury sweet endings
+</p>
+
+<div class="menu-items">
+
+<div class="item"><span>Brownie</span><span>₹280</span></div>
+<div class="item"><span>Ice Cream Sundae</span><span>₹260</span></div>
+<div class="item"><span>Cheese Cake</span><span>₹320</span></div>
+<div class="item"><span>Lava Cake</span><span>₹350</span></div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+<div class="experience">
+
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&auto=format&fit=crop&q=80">
+
+<div class="exp-content">
+
+<h2>
+Luxury Gourmet Experience
+</h2>
+
+<p>
+Status Refined Gourmet offers premium ambience,
+refined flavours and unforgettable gourmet dining experiences
+crafted with perfection.
+</p>
+
+</div>
+
+</div>
+
+<!-- CONTACT -->
+
+<div class="contact" id="contact">
+
+<h2>
+Visit Status Refined Gourmet
+</h2>
+
+<p>
+<i class="fa-solid fa-location-dot"></i>
+Takandas Kataria Marg, Mahim West,
+Shivaji Park, Mumbai, Maharashtra 400016
+</p>
+
+<p>
+<i class="fa-solid fa-phone"></i>
+02224442121
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Status Refined Gourmet • All Rights Reserved
+
+</footer>
+
+<!-- WHATSAPP -->
+
+<a class="whatsapp"
+href="https://wa.me/912224442121"
+target="_blank">
+
+<i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+</body>
+
+</html>
